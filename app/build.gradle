@@ -6,8 +6,8 @@ android {
         applicationId 'com.scarface.hexstrikemobile'
         minSdk 26
         targetSdk 35
-        versionCode 10
-        versionName '0.9.1'
+        versionCode 11
+        versionName '1.1'
     }
     ndkVersion '27.2.12479018'
     externalNativeBuild { cmake { path 'src/main/cpp/CMakeLists.txt'; version '3.22.1' } }
@@ -19,4 +19,15 @@ android {
     androidResources {
         noCompress += ['gguf']
     }
+}
+
+ dependencies {
+    implementation "androidx.core:core:1.13.1"
+    implementation "com.google.mlkit:text-recognition:16.0.1"
+}
+
+
+// WolfCore Kotlin dependency alignment
+dependencies {
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
 }
