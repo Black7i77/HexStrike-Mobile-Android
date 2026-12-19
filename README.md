@@ -23,4 +23,8 @@ The model takes about 1.12 GB in the APK and roughly another 1.12 GB of app-priv
 
 The model is **Qwen/Qwen2.5-1.5B-Instruct-GGUF** (`qwen2.5-1.5b-instruct-q4_k_m.gguf`, Apache-2.0), available at https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF . Observe the model's licence when redistributing. The app itself is an unofficial derivative; see `LICENSE-HEXSTRIKE` and `HEXSTRIKE-ATTRIBUTION.md` for upstream credit. llama.cpp also has its own licence in the cloned upstream directory. Do not describe this app as antivirus or as the full HexStrike desktop server.
 
-For open-source GitHub, **keep the GGUF excluded** from Git and publish source separately from signed install packages. This is an experimental debug build, not a production release.
+For public GitHub distribution, **keep the GGUF excluded** from Git and publish source separately from signed install packages. This is an experimental debug build, not a production release.
+
+## Licence
+
+Original code and documentation are [source-available under the HexStrike-Mobile-Android Non-Commercial Licence 1.0](LICENSE). Free personal and educational use, modification and sharing are permitted for non-commercial purposes with attribution. Commercial use, including resale and internal business use, requires prior written permission. Third-party terms and earlier grants remain in force. The upstream HexStrike logo retains its [MIT licence](LICENSE-HEXSTRIKE). See [attribution](HEXSTRIKE-ATTRIBUTION.md).
