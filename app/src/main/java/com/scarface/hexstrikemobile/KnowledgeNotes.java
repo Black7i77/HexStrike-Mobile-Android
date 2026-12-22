@@ -26,14 +26,15 @@ final class KnowledgeNotes {
     }
     private static final Set<String> STOP = new HashSet<>(Arrays.asList(
         "a","an","the","is","are","was","were","be","been","to","of","for","and","or","in","on","at","it","its","this","that","what","when","where","who","how","why","can","could","would","should","do","does","did","has","have","had","me","my","you","your","i","we","our","with","about","please","tell","now","today","give","know"));
+    private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
     private static Set<String> terms(String s) {
         Set<String> out=new HashSet<>();
-        Matcher m=Pattern.compile("[\\p{L}\\p{N}]+").matcher(s.toLowerCase(Locale.ROOT));
+        Matcher m=WORD.matcher(s.toLowerCase(Locale.ROOT));
         while(m.find()) if(!STOP.contains(m.group())) out.add(m.group());
         return out;
     }
-    private static int score(String q, Note n) {
-        Set<String> query=terms(q), title=terms(n.title), tags=terms(n.keywords);
+    private static int score(Set<String> query, Note n) {
+        Set<String> title=terms(n.title), tags=terms(n.keywords);
         if(query.isEmpty() || title.isEmpty()) return 0;
         Set<String> titleHit=new HashSet<>(title); titleHit.retainAll(query);
         Set<String> matched=new HashSet<>(title); matched.addAll(tags); matched.retainAll(query);
@@ -44,9 +45,27 @@ final class KnowledgeNotes {
     }
     static List<Note> match(String q,List<Note> all) {
         List<Note> hits=new ArrayList<>();
-        for(Note n:all) if(score(q,n)>0) hits.add(n);
-        hits.sort((a,b)-> {int cmp=Integer.compare(score(q,b),score(q,a)); if(cmp!=0) return cmp; int dated=b.date.compareTo(a.date); return dated!=0?dated:Long.compare(b.id,a.id);});
-        return new ArrayList<>(hits.subList(0,Math.min(2,hits.size())));
+        Set<String> query = terms(q);
+        if (query.isEmpty()) return hits;
+        int[] best = new int[2];
+        for (Note n : all) {
+            int rank = score(query,n);
+            if (rank == 0) continue;
+            int pos = 0;
+            while (pos < hits.size()) {
+                Note old = hits.get(pos);
+                int date = n.date.compareTo(old.date);
+                if (rank > best[pos] || (rank == best[pos] &&
+                    (date > 0 || (date == 0 && n.id > old.id)))) break;
+                pos++;
+            }
+            if (pos == 2) continue;
+            if (pos == 0) best[1] = best[0];
+            best[pos] = rank;
+            hits.add(pos,n);
+            if (hits.size() > 2) hits.remove(2);
+        }
+        return hits;
     }
     // Avoid literal model-role delimiters in local reference data.
     private static String safe(String s) {return s.replace("<|","< |").replace("|>","| >");}

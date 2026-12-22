@@ -1,3 +1,5 @@
+> **Chat test branch for v1.3.1-beta** • [Linux checks and Android testing instructions](CHAT-TEST.md). The older build notes below describe the original prototype.
+
 # HexStrike Mobile v0.8 — Bundled Offline AI (Experimental)
 
 Unofficial standalone Android prototype. Includes Android-native local security checks, a compact bear-themed UI, and a llama.cpp JNI bridge for Qwen2.5 1.5B Instruct.
